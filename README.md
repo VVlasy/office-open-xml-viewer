@@ -1,11 +1,9 @@
-# OpenCloud Office Viewer 0.1.1 with a main-part fix
+# OpenCloud Office Viewer 0.1.1 with library 0.92.1
 
 A build of [opencloud-office-viewer](https://github.com/lsheva/opencloud-office-viewer)
-0.1.1 (commit 169b657, AGPL-3.0-or-later), unchanged, against
-[office-open-xml-viewer](https://github.com/yukiyokotani/office-open-xml-viewer)
-v0.89.8 (MIT) with `office-open-xml-viewer-0.89.8-main-part.patch` applied.
+(commit 169b657, AGPL-3.0-or-later). The only change is `bump-to-0.92.1.patch`:
+`@silurus/ooxml` and `@silurus/ooxml-legacy-office` 0.89.8 -> 0.92.1, the first
+release that opens files whose main part has another name.
 
-To build it: apply the patch to v0.89.8, run `pnpm build:wasm`, copy
-`packages/{docx,xlsx,pptx}/src/wasm/*_parser_bg.wasm` over the files of the same
-name in the viewer's `node_modules/@silurus/ooxml/dist`, and run `pnpm build`
-in the viewer. `SHA256SUMS` lists the files of the result.
+To build it: apply the patch, `pnpm install --ignore-scripts`, `pnpm build`.
+`SHA256SUMS` lists the files of the result.
